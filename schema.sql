@@ -1,73 +1,43 @@
-CREATE TABLE IF NOT EXISTS programs (
-    program_code TEXT PRIMARY KEY,
-    name TEXT NOT NULL,
-    season TEXT NOT NULL,
-    status TEXT NOT NULL,
-    eligibility TEXT NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS interests (
-    interest_id TEXT PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS applications (
+    app_id TEXT PRIMARY KEY,
     student_name TEXT NOT NULL,
     email TEXT NOT NULL,
     program_code TEXT NOT NULL,
+    intake_term TEXT NOT NULL,
+    status TEXT NOT NULL,
+    FOREIGN KEY (program_code) REFERENCES programs(program_code)
+);
+
+CREATE TABLE IF NOT EXISTS programs (
+    program_code TEXT PRIMARY KEY,
+    program_name TEXT NOT NULL,
+    app_type TEXT NOT NULL,
+    program_level TEXT NOT NULL,
+    intake_term TEXT NOT NULL,
     status TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS change_requests (
     number INTEGER PRIMARY KEY AUTOINCREMENT,
-    interest_id TEXT NOT NULL,
+    app_id TEXT NOT NULL,
     new_value TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'waiting'
 );
 
 INSERT OR IGNORE INTO programs
-(program_code, name, season, status, eligibility)
+(program_code, program_name, app_type, program_level, intake_term, status)
 VALUES
-('SWT', 'J-1 Summer Work Travel', 'Summer', 'Planning', 'University student eligibility is determined by the approved sponsor');
+('SWT_129', 'Summer Work Travel Example', 'J-1', 'Work & Travel', 'Summer', 'Planning'),
+('BAC_234', 'Howard University Example', 'F-1', 'Bachelor''s', 'Fall', 'Planning'),
+('INT_498', 'Internship Example', 'Other', 'Internship', 'Summer', 'Planning'),
+('MAS_021', 'Brown University Example', 'F-1', 'Master''s', 'Fall', 'Planning'),
+('SAB_001', 'Study Abroad Example', 'Other', 'Study Abroad', 'Summer', 'Planning');
 
-INSERT OR IGNORE INTO programs
-(program_code, name, season, status, eligibility)
+INSERT OR IGNORE INTO applications
+(app_id, student_name, email, program_code, intake_term, status)
 VALUES
-('INT', 'International Internship', 'Year-round', 'Planning', 'Eligibility depends on the internship provider and program requirements');
-
-INSERT OR IGNORE INTO programs
-(program_code, name, season, status, eligibility)
-VALUES
-('UNI', 'University Application Support', 'Year-round', 'Active', 'Open to students seeking international university application guidance');
-
-INSERT OR IGNORE INTO programs
-(program_code, name, season, status, eligibility)
-VALUES
-('MAS', 'Masters Application Support', 'Year-round', 'Active', 'Open to applicants preparing for postgraduate university applications');
-
-INSERT OR IGNORE INTO programs
-(program_code, name, season, status, eligibility)
-VALUES
-('SAB', 'Study Abroad Guidance', 'Varies', 'Planning', 'Eligibility depends on the selected study abroad program');
-
-
-INSERT OR IGNORE INTO interests
-(interest_id, student_name, email, program_code, status)
-VALUES
-('I100', 'Jordan Ali', 'jordan@example.com', 'SWT', 'interest received');
-
-INSERT OR IGNORE INTO interests
-(interest_id, student_name, email, program_code, status)
-VALUES
-('I101', 'Maya Singh', 'maya@example.com', 'UNI', 'information sent');
-
-INSERT OR IGNORE INTO interests
-(interest_id, student_name, email, program_code, status)
-VALUES
-('I102', 'Aaron Joseph', 'aaron@example.com', 'INT', 'screening');
-
-INSERT OR IGNORE INTO interests
-(interest_id, student_name, email, program_code, status)
-VALUES
-('I103', 'Leah Mohammed', 'leah@example.com', 'MAS', 'follow-up needed');
-
-INSERT OR IGNORE INTO interests
-(interest_id, student_name, email, program_code, status)
-VALUES
-('I104', 'Daniel Roberts', 'daniel@example.com', 'SAB', 'interest received');
+('A100', 'Jordan Ali', 'jordan@example.com', 'SWT_129', 'Summer', 'application received'),
+('A101', 'Maya Singh', 'maya@example.com', 'BAC_234', 'Fall', 'payment received'),
+('A102', 'Aaron Joseph', 'aaron@example.com', 'INT_498', 'Summer', 'application received'),
+('A103', 'Leah Mohammed', 'leah@example.com', 'MAS_021', 'Fall', 'visa in progress'),
+('A104', 'Daniel Roberts', 'daniel@example.com', 'SAB_001', 'Summer', 'application received');
