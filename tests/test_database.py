@@ -51,3 +51,30 @@ def test_rejection_does_not_change_term(tmp_path):
     assert database.reject_request(db_file, number) is True
     assert database.find_app(db_file, "A100")["intake_term"] == "Summer"
     assert database.approve_request(db_file, number) == "Request 1 is already rejected."
+
+
+def test_apps_by_term(tmp_path):
+    db_file = make_db(tmp_path)
+
+    report = database.apps_by_term(db_file)
+
+    assert {row["intake_term"]: row["count"] for row in report} == {
+        "Fall": 2,
+        "Summer": 3,
+    }
+
+
+def test_set_app_status_changes_selected_app(tmp_path):
+    db_file = make_db(tmp_path)
+
+    database.set_app_status(db_file, "A100", "payment received")
+
+    assert database.find_app(db_file, "A100")["status"] == "payment received"
+
+
+def test_set_app_status_leaves_other_apps_alone(tmp_path):
+    db_file = make_db(tmp_path)
+
+    database.set_app_status(db_file, "A100", "payment received")
+
+    assert database.find_app(db_file, "A102")["status"] == "application received"

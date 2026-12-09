@@ -121,3 +121,20 @@ def approve_request(db_file, number):
         (number,),
     )
     return f"Request {number} approved."
+
+
+def apps_by_term(db_file):
+    """Count applications by their intake term status."""
+    return query_all(
+        db_file,
+        "SELECT intake_term, COUNT(*) as count FROM applications GROUP BY intake_term",
+    )
+
+
+def set_app_status(db_file, app_id, status):
+    """Set the status of an application."""
+    change(
+        db_file,
+        "UPDATE applications SET status = ? WHERE app_id = ?",
+        (status, app_id),
+    )
