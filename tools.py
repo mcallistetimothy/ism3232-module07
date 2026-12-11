@@ -41,7 +41,7 @@ class AGCTools:
                     f"Program {program['program_code']} is {program['program_name']},"
                     f"with application {program['app_type']},"
                     f"with intake term {program['intake_term']},"
-                    f"level {program['level']},"
+                    f"level {program['program_level']},"
                     f"and with status {program['status']},"
                 )
         return f"Program {program_code} not found."

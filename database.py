@@ -138,3 +138,14 @@ def set_app_status(db_file, app_id, status):
         "UPDATE applications SET status = ? WHERE app_id = ?",
         (status, app_id),
     )
+
+
+def reset_database(db_file):
+    """Rebuild the sample database for one evaluation run."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS applications")
+    conn.execute("DROP TABLE IF EXISTS programs")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
